@@ -1,0 +1,12 @@
+services:
+  nvim-cheatsheet:
+    build: .
+    container_name: nvim-cheatsheet
+    ports:
+      - "127.0.0.1:6767:6767"
+    environment:
+      PORT: "6767"
+      CHEATSHEET_PATH: /docs/CHEATSHEET.md
+    volumes:
+      - ../CHEATSHEET.md:/docs/CHEATSHEET.md:ro
+    restart: unless-stopped

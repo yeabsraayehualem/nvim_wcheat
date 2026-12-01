@@ -1,0 +1,490 @@
+{
+  "Odoo: XML file": {
+    "prefix": "oodoo",
+    "description": "Odoo: XML file",
+    "body": [
+      "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+      "<odoo>",
+      "\t$0",
+      "</odoo>"
+    ]
+  },
+  "Odoo: noupdate data block": {
+    "prefix": "odata",
+    "description": "Odoo: noupdate data block",
+    "body": [
+      "<data noupdate=\"${1:1}\">",
+      "\t$0",
+      "</data>"
+    ]
+  },
+  "Odoo: generic record": {
+    "prefix": "orecord",
+    "description": "Odoo: generic record",
+    "body": [
+      "<record id=\"${1:record_id}\" model=\"${2:my.model}\">",
+      "\t<field name=\"${3:name}\">${4:Value}</field>$0",
+      "</record>"
+    ]
+  },
+  "Odoo: field": {
+    "prefix": "ofield",
+    "description": "Odoo: field",
+    "body": [
+      "<field name=\"${1:name}\"$0/>"
+    ]
+  },
+  "Odoo: field with value": {
+    "prefix": "ofieldv",
+    "description": "Odoo: field with value",
+    "body": [
+      "<field name=\"${1:name}\">${2:value}</field>$0"
+    ]
+  },
+  "Odoo: field with widget": {
+    "prefix": "ofieldw",
+    "description": "Odoo: field with widget",
+    "body": [
+      "<field name=\"${1:name}\" widget=\"${2:many2many_tags}\"$0/>"
+    ]
+  },
+  "Odoo: field with invisible condition": {
+    "prefix": "ofieldi",
+    "description": "Odoo: field with invisible condition",
+    "body": [
+      "<field name=\"${1:name}\" invisible=\"${2:state != 'draft'}\"$0/>"
+    ]
+  },
+  "Odoo: field with ref": {
+    "prefix": "ofieldr",
+    "description": "Odoo: field with ref",
+    "body": [
+      "<field name=\"${1:model_id}\" ref=\"${2:module.xml_id}\"/>$0"
+    ]
+  },
+  "Odoo: form view": {
+    "prefix": "oform",
+    "description": "Odoo: form view",
+    "body": [
+      "<record id=\"${1:model_name}_view_form\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.form</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<form string=\"${3:Title}\">",
+      "\t\t\t<sheet>",
+      "\t\t\t\t<group>",
+      "\t\t\t\t\t<field name=\"${4:name}\"/>$0",
+      "\t\t\t\t</group>",
+      "\t\t\t</sheet>",
+      "\t\t</form>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: form view with header and chatter": {
+    "prefix": "oformc",
+    "description": "Odoo: form view with header and chatter",
+    "body": [
+      "<record id=\"${1:model_name}_view_form\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.form</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<form string=\"${3:Title}\">",
+      "\t\t\t<header>",
+      "\t\t\t\t<field name=\"state\" widget=\"statusbar\"/>",
+      "\t\t\t</header>",
+      "\t\t\t<sheet>",
+      "\t\t\t\t<div class=\"oe_title\">",
+      "\t\t\t\t\t<h1><field name=\"name\"/></h1>",
+      "\t\t\t\t</div>",
+      "\t\t\t\t<group>",
+      "\t\t\t\t\t<field name=\"${4:partner_id}\"/>$0",
+      "\t\t\t\t</group>",
+      "\t\t\t</sheet>",
+      "\t\t\t<chatter/>",
+      "\t\t</form>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: list view": {
+    "prefix": "olist",
+    "description": "Odoo: list view",
+    "body": [
+      "<record id=\"${1:model_name}_view_list\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.list</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<list string=\"${3:Title}\">",
+      "\t\t\t<field name=\"${4:name}\"/>$0",
+      "\t\t</list>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: search view": {
+    "prefix": "osearch",
+    "description": "Odoo: search view",
+    "body": [
+      "<record id=\"${1:model_name}_view_search\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.search</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<search string=\"${3:Search}\">",
+      "\t\t\t<field name=\"${4:name}\"/>",
+      "\t\t\t<filter name=\"${5:active}\" string=\"${6:Active}\" domain=\"[('${5:active}', '=', True)]\"/>",
+      "\t\t\t<group string=\"Group By\">",
+      "\t\t\t\t<filter name=\"group_${7:state}\" string=\"${8:Status}\" context=\"{'group_by': '${7:state}'}\"/>",
+      "\t\t\t</group>$0",
+      "\t\t</search>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: kanban view": {
+    "prefix": "okanban",
+    "description": "Odoo: kanban view",
+    "body": [
+      "<record id=\"${1:model_name}_view_kanban\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.kanban</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<kanban>",
+      "\t\t\t<templates>",
+      "\t\t\t\t<t t-name=\"card\">",
+      "\t\t\t\t\t<field name=\"${3:name}\"/>$0",
+      "\t\t\t\t</t>",
+      "\t\t\t</templates>",
+      "\t\t</kanban>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: calendar view": {
+    "prefix": "ocalendar",
+    "description": "Odoo: calendar view",
+    "body": [
+      "<record id=\"${1:model_name}_view_calendar\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.calendar</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<calendar string=\"${3:Title}\" date_start=\"${4:date_start}\" color=\"${5:user_id}\">",
+      "\t\t\t<field name=\"${6:name}\"/>$0",
+      "\t\t</calendar>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: pivot view": {
+    "prefix": "opivot",
+    "description": "Odoo: pivot view",
+    "body": [
+      "<record id=\"${1:model_name}_view_pivot\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.pivot</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<pivot string=\"${3:Title}\">",
+      "\t\t\t<field name=\"${4:date}\" type=\"row\"/>",
+      "\t\t\t<field name=\"${5:amount}\" type=\"measure\"/>$0",
+      "\t\t</pivot>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: graph view": {
+    "prefix": "ograph",
+    "description": "Odoo: graph view",
+    "body": [
+      "<record id=\"${1:model_name}_view_graph\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.model}.view.graph</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<graph string=\"${3:Title}\" type=\"${4:bar}\">",
+      "\t\t\t<field name=\"${5:date}\"/>",
+      "\t\t\t<field name=\"${6:amount}\" type=\"measure\"/>$0",
+      "\t\t</graph>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: inherited view": {
+    "prefix": "oinherit",
+    "description": "Odoo: inherited view",
+    "body": [
+      "<record id=\"${1:model_name}_view_form_inherit_${2:module}\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${3:my.model}.view.form.inherit.$2</field>",
+      "\t<field name=\"model\">$3</field>",
+      "\t<field name=\"inherit_id\" ref=\"${4:module.view_xml_id}\"/>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<xpath expr=\"${5://field[@name='name']}\" position=\"${6:after}\">",
+      "\t\t\t$0",
+      "\t\t</xpath>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: xpath": {
+    "prefix": "oxpath",
+    "description": "Odoo: xpath",
+    "body": [
+      "<xpath expr=\"${1://field[@name='name']}\" position=\"${2:after}\">",
+      "\t$0",
+      "</xpath>"
+    ]
+  },
+  "Odoo: xpath attributes": {
+    "prefix": "oattr",
+    "description": "Odoo: xpath attributes",
+    "body": [
+      "<xpath expr=\"${1://field[@name='name']}\" position=\"attributes\">",
+      "\t<attribute name=\"${2:invisible}\">${3:True}</attribute>$0",
+      "</xpath>"
+    ]
+  },
+  "Odoo: window action": {
+    "prefix": "oaction",
+    "description": "Odoo: window action",
+    "body": [
+      "<record id=\"${1:model_name}_action\" model=\"ir.actions.act_window\">",
+      "\t<field name=\"name\">${2:Title}</field>",
+      "\t<field name=\"res_model\">${3:my.model}</field>",
+      "\t<field name=\"view_mode\">${4:list,form}</field>",
+      "\t<field name=\"help\" type=\"html\">",
+      "\t\t<p class=\"o_view_nocontent_smiling_face\">${5:Create your first record}</p>",
+      "\t</field>$0",
+      "</record>"
+    ]
+  },
+  "Odoo: root menu": {
+    "prefix": "omenuroot",
+    "description": "Odoo: root menu",
+    "body": [
+      "<menuitem id=\"${1:module}_menu_root\"",
+      "\tname=\"${2:App Name}\"",
+      "\tsequence=\"${3:10}\"/>$0"
+    ]
+  },
+  "Odoo: menu item": {
+    "prefix": "omenu",
+    "description": "Odoo: menu item",
+    "body": [
+      "<menuitem id=\"${1:model_name}_menu\"",
+      "\tname=\"${2:Title}\"",
+      "\tparent=\"${3:parent_menu}\"",
+      "\taction=\"${4:model_name_action}\"",
+      "\tsequence=\"${5:10}\"/>$0"
+    ]
+  },
+  "Odoo: menu group, no action": {
+    "prefix": "omenug",
+    "description": "Odoo: menu group, no action",
+    "body": [
+      "<menuitem id=\"${1:group}_menu\"",
+      "\tname=\"${2:Title}\"",
+      "\tparent=\"${3:parent_menu}\"",
+      "\tsequence=\"${4:10}\"/>$0"
+    ]
+  },
+  "Odoo: notebook with page": {
+    "prefix": "onotebook",
+    "description": "Odoo: notebook with page",
+    "body": [
+      "<notebook>",
+      "\t<page string=\"${1:Title}\" name=\"${2:page_name}\">",
+      "\t\t$0",
+      "\t</page>",
+      "</notebook>"
+    ]
+  },
+  "Odoo: notebook page": {
+    "prefix": "opage",
+    "description": "Odoo: notebook page",
+    "body": [
+      "<page string=\"${1:Title}\" name=\"${2:page_name}\">",
+      "\t$0",
+      "</page>"
+    ]
+  },
+  "Odoo: two-column group": {
+    "prefix": "ogroup",
+    "description": "Odoo: two-column group",
+    "body": [
+      "<group>",
+      "\t<group>",
+      "\t\t<field name=\"${1:name}\"/>",
+      "\t</group>",
+      "\t<group>",
+      "\t\t<field name=\"${2:name}\"/>$0",
+      "\t</group>",
+      "</group>"
+    ]
+  },
+  "Odoo: form header": {
+    "prefix": "oheader",
+    "description": "Odoo: form header",
+    "body": [
+      "<header>",
+      "\t<button name=\"${1:action_confirm}\" type=\"object\" string=\"${2:Confirm}\" class=\"btn-primary\"/>",
+      "\t<field name=\"state\" widget=\"statusbar\" statusbar_visible=\"${3:draft,done}\"/>$0",
+      "</header>"
+    ]
+  },
+  "Odoo: object button": {
+    "prefix": "obutton",
+    "description": "Odoo: object button",
+    "body": [
+      "<button name=\"${1:action_confirm}\" type=\"object\" string=\"${2:Confirm}\" class=\"${3:btn-primary}\"/>$0"
+    ]
+  },
+  "Odoo: action button": {
+    "prefix": "obuttona",
+    "description": "Odoo: action button",
+    "body": [
+      "<button name=\"%(${1:action_xml_id})d\" type=\"action\" string=\"${2:Open}\" class=\"${3:btn-secondary}\"/>$0"
+    ]
+  },
+  "Odoo: smart button": {
+    "prefix": "osmart",
+    "description": "Odoo: smart button",
+    "body": [
+      "<div class=\"oe_button_box\" name=\"button_box\">",
+      "\t<button name=\"${1:action_view_items}\" type=\"object\" class=\"oe_stat_button\" icon=\"${2:fa-list}\">",
+      "\t\t<field name=\"${3:item_count}\" widget=\"statinfo\" string=\"${4:Items}\"/>",
+      "\t</button>$0",
+      "</div>"
+    ]
+  },
+  "Odoo: chatter": {
+    "prefix": "ochatter",
+    "description": "Odoo: chatter",
+    "body": [
+      "<chatter/>$0"
+    ]
+  },
+  "Odoo: ir.sequence": {
+    "prefix": "osequence",
+    "description": "Odoo: ir.sequence",
+    "body": [
+      "<record id=\"${1:seq_model_name}\" model=\"ir.sequence\">",
+      "\t<field name=\"name\">${2:Title}</field>",
+      "\t<field name=\"code\">${3:my.model}</field>",
+      "\t<field name=\"prefix\">${4:SEQ/}</field>",
+      "\t<field name=\"padding\">${5:5}</field>",
+      "\t<field name=\"company_id\" eval=\"False\"/>$0",
+      "</record>"
+    ]
+  },
+  "Odoo: security group": {
+    "prefix": "ogroupsec",
+    "description": "Odoo: security group",
+    "body": [
+      "<record id=\"${1:group_user}\" model=\"res.groups\">",
+      "\t<field name=\"name\">${2:User}</field>",
+      "\t<field name=\"category_id\" ref=\"${3:base.module_category_hidden}\"/>",
+      "\t<field name=\"implied_ids\" eval=\"[(4, ref('base.group_user'))]\"/>$0",
+      "</record>"
+    ]
+  },
+  "Odoo: record rule": {
+    "prefix": "orule",
+    "description": "Odoo: record rule",
+    "body": [
+      "<record id=\"${1:model_name}_rule\" model=\"ir.rule\">",
+      "\t<field name=\"name\">${2:Own records}</field>",
+      "\t<field name=\"model_id\" ref=\"${3:model_my_model}\"/>",
+      "\t<field name=\"domain_force\">[('${4:user_id}', '=', user.id)]</field>",
+      "\t<field name=\"groups\" eval=\"[(4, ref('${5:base.group_user}'))]\"/>$0",
+      "</record>"
+    ]
+  },
+  "Odoo: scheduled action": {
+    "prefix": "ocron",
+    "description": "Odoo: scheduled action",
+    "body": [
+      "<record id=\"${1:ir_cron_job}\" model=\"ir.cron\">",
+      "\t<field name=\"name\">${2:Job name}</field>",
+      "\t<field name=\"model_id\" ref=\"${3:model_my_model}\"/>",
+      "\t<field name=\"state\">code</field>",
+      "\t<field name=\"code\">model.${4:_cron_run}()</field>",
+      "\t<field name=\"user_id\" ref=\"base.user_root\"/>",
+      "\t<field name=\"interval_number\">${5:1}</field>",
+      "\t<field name=\"interval_type\">${6:days}</field>",
+      "\t<field name=\"active\" eval=\"True\"/>$0",
+      "</record>"
+    ]
+  },
+  "Odoo: PDF report action": {
+    "prefix": "oreport",
+    "description": "Odoo: PDF report action",
+    "body": [
+      "<record id=\"${1:action_report_name}\" model=\"ir.actions.report\">",
+      "\t<field name=\"name\">${2:Report}</field>",
+      "\t<field name=\"model\">${3:my.model}</field>",
+      "\t<field name=\"report_type\">qweb-pdf</field>",
+      "\t<field name=\"report_name\">${4:module.report_template}</field>",
+      "\t<field name=\"report_file\">$4</field>",
+      "\t<field name=\"binding_model_id\" ref=\"${5:model_my_model}\"/>",
+      "\t<field name=\"binding_type\">report</field>$0",
+      "</record>"
+    ]
+  },
+  "Odoo: QWeb template": {
+    "prefix": "otemplate",
+    "description": "Odoo: QWeb template",
+    "body": [
+      "<template id=\"${1:template_id}\" name=\"${2:Template}\">",
+      "\t$0",
+      "</template>"
+    ]
+  },
+  "Odoo: QWeb report template": {
+    "prefix": "oreportt",
+    "description": "Odoo: QWeb report template",
+    "body": [
+      "<template id=\"${1:report_template}\">",
+      "\t<t t-call=\"web.html_container\">",
+      "\t\t<t t-foreach=\"docs\" t-as=\"doc\">",
+      "\t\t\t<t t-call=\"web.external_layout\">",
+      "\t\t\t\t<div class=\"page\">",
+      "\t\t\t\t\t<h2><span t-field=\"doc.${2:name}\"/></h2>$0",
+      "\t\t\t\t</div>",
+      "\t\t\t</t>",
+      "\t\t</t>",
+      "\t</t>",
+      "</template>"
+    ]
+  },
+  "Odoo: wizard form view": {
+    "prefix": "owizform",
+    "description": "Odoo: wizard form view",
+    "body": [
+      "<record id=\"${1:my_wizard}_view_form\" model=\"ir.ui.view\">",
+      "\t<field name=\"name\">${2:my.wizard}.view.form</field>",
+      "\t<field name=\"model\">$2</field>",
+      "\t<field name=\"arch\" type=\"xml\">",
+      "\t\t<form string=\"${3:Title}\">",
+      "\t\t\t<group>",
+      "\t\t\t\t<field name=\"${4:record_id}\"/>$0",
+      "\t\t\t</group>",
+      "\t\t\t<footer>",
+      "\t\t\t\t<button name=\"action_confirm\" type=\"object\" string=\"${5:Confirm}\" class=\"btn-primary\"/>",
+      "\t\t\t\t<button string=\"Cancel\" special=\"cancel\" class=\"btn-secondary\"/>",
+      "\t\t\t</footer>",
+      "\t\t</form>",
+      "\t</field>",
+      "</record>"
+    ]
+  },
+  "Odoo: wizard action (opens in a dialog)": {
+    "prefix": "owizaction",
+    "description": "Odoo: wizard action (opens in a dialog)",
+    "body": [
+      "<record id=\"${1:my_wizard}_action\" model=\"ir.actions.act_window\">",
+      "\t<field name=\"name\">${2:Title}</field>",
+      "\t<field name=\"res_model\">${3:my.wizard}</field>",
+      "\t<field name=\"view_mode\">form</field>",
+      "\t<field name=\"target\">new</field>$0",
+      "</record>"
+    ]
+  }
+}

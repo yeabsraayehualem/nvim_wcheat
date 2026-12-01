@@ -1,0 +1,9 @@
+{
+  "Odoo: access rule line": {
+    "prefix": "oaccess",
+    "description": "Odoo: access rule line",
+    "body": [
+      "access_${1:my_wizard},${2:my.wizard}.access,model_${3:my_wizard},${4:base.group_user},1,1,1,${5:1}$0"
+    ]
+  }
+}

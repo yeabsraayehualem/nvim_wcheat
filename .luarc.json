@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime": { "version": "LuaJIT" },
+  "diagnostics": { "globals": ["vim", "MiniSnippets"] },
+  "workspace": {
+    "checkThirdParty": false,
+    "ignoreDir": ["cheatsheet", "cheatsheet-viewer"],
+    "library": [
+      "/home/yeab/.local/opt/nvim-linux-x86_64/share/nvim/runtime/lua",
+      "/home/yeab/.local/share/nvim/site/pack/core/opt"
+    ]
+  }
+}

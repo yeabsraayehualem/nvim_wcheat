@@ -1,0 +1,124 @@
+{
+  "Odoo: button method opening a wizard": {
+    "prefix": "owizopen",
+    "description": "Odoo: button method opening a wizard",
+    "body": [
+      "def action_open_${1:wizard}(self):",
+      "\tself.ensure_one()",
+      "\treturn {",
+      "\t\t'type': 'ir.actions.act_window',",
+      "\t\t'name': '${2:Title}',",
+      "\t\t'res_model': '${3:my.wizard}',",
+      "\t\t'view_mode': 'form',",
+      "\t\t'target': 'new',",
+      "\t\t'context': {",
+      "\t\t\t'default_${4:record}_id': self.id,",
+      "\t\t},",
+      "\t}$0"
+    ]
+  },
+  "Odoo: return action opening a wizard": {
+    "prefix": "oretwizard",
+    "description": "Odoo: return action opening a wizard",
+    "body": [
+      "return {",
+      "\t'type': 'ir.actions.act_window',",
+      "\t'name': '${1:Title}',",
+      "\t'res_model': '${2:my.wizard}',",
+      "\t'view_mode': 'form',",
+      "\t'target': 'new',",
+      "\t'context': {'default_${3:record}_id': self.id},",
+      "}$0"
+    ]
+  },
+  "Odoo: return action opening a record's form": {
+    "prefix": "oretform",
+    "description": "Odoo: return action opening a record's form",
+    "body": [
+      "return {",
+      "\t'type': 'ir.actions.act_window',",
+      "\t'res_model': '${1:my.model}',",
+      "\t'res_id': ${2:record}.id,",
+      "\t'view_mode': 'form',",
+      "\t'target': 'current',",
+      "}$0"
+    ]
+  },
+  "Odoo: return action opening filtered records": {
+    "prefix": "oretlist",
+    "description": "Odoo: return action opening filtered records",
+    "body": [
+      "return {",
+      "\t'type': 'ir.actions.act_window',",
+      "\t'name': '${1:Title}',",
+      "\t'res_model': '${2:my.model}',",
+      "\t'view_mode': 'list,form',",
+      "\t'domain': [('${3:partner_id}', '=', self.${4:partner_id}.id)],",
+      "\t'context': {'default_$3': self.$4.id},",
+      "}$0"
+    ]
+  },
+  "Odoo: return an existing XML action": {
+    "prefix": "oretxml",
+    "description": "Odoo: return an existing XML action",
+    "body": [
+      "action = self.env['ir.actions.act_window']._for_xml_id('${1:module.action_xml_id}')",
+      "action['domain'] = [('${2:id}', 'in', ${3:self.ids})]",
+      "return action$0"
+    ]
+  },
+  "Odoo: return closing the wizard": {
+    "prefix": "oretclose",
+    "description": "Odoo: return closing the wizard",
+    "body": [
+      "return {'type': 'ir.actions.act_window_close'}$0"
+    ]
+  },
+  "Odoo: return a notification": {
+    "prefix": "oretnotify",
+    "description": "Odoo: return a notification",
+    "body": [
+      "return {",
+      "\t'type': 'ir.actions.client',",
+      "\t'tag': 'display_notification',",
+      "\t'params': {",
+      "\t\t'title': '${1:Done}',",
+      "\t\t'message': '${2:Message}',",
+      "\t\t'type': '${3:success}',",
+      "\t\t'sticky': False,",
+      "\t\t'next': {'type': 'ir.actions.act_window_close'},",
+      "\t},",
+      "}$0"
+    ]
+  },
+  "Odoo: return reloading the page": {
+    "prefix": "oretreload",
+    "description": "Odoo: return reloading the page",
+    "body": [
+      "return {'type': 'ir.actions.client', 'tag': 'reload'}$0"
+    ]
+  },
+  "Odoo: return opening a URL": {
+    "prefix": "oreturl",
+    "description": "Odoo: return opening a URL",
+    "body": [
+      "return {'type': 'ir.actions.act_url', 'url': '${1:/web}', 'target': '${2:new}'}$0"
+    ]
+  },
+  "Odoo: wizard model": {
+    "prefix": "owizard",
+    "description": "Odoo: wizard model",
+    "body": [
+      "class ${1:MyWizard}(models.TransientModel):",
+      "\t_name = '${2:my.wizard}'",
+      "\t_description = '${3:My Wizard}'",
+      "",
+      "\t${4:record}_id = fields.Many2one('${5:my.model}', required=True)",
+      "",
+      "\tdef action_confirm(self):",
+      "\t\tself.ensure_one()",
+      "\t\t$0",
+      "\t\treturn {'type': 'ir.actions.act_window_close'}"
+    ]
+  }
+}
